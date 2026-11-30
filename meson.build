@@ -189,6 +189,22 @@ install_data(
     install_dir: get_option('datadir') / 'shadertoy-cxx' / 'shaders',
 )
 
+# ── Install the license texts ─────────────────────────────────────────────────
+# MIT needs its notice to travel with the binary, and so do the licenses of
+# what is compiled into it: nlohmann/json always, stb_image with either
+# back-end, and glslang plus SPIRV-Tools when they are linked, which on
+# distributions that ship them only as static libraries means copied in.
+doc_dir = get_option('datadir') / 'doc' / meson.project_name()
+install_data('LICENSE', install_dir: doc_dir)
+license_files = ['licenses/nlohmann-json.txt']
+if have_gl or have_vulkan
+    license_files += ['licenses/stb.txt']
+endif
+if have_glslang
+    license_files += ['licenses/glslang.txt', 'licenses/SPIRV-Tools.txt']
+endif
+install_data(license_files, install_dir: doc_dir / 'third_party')
+
 if have_gl
     install_headers('include/shadertoy/gl_renderer.hpp', subdir: 'shadertoy')
 endif

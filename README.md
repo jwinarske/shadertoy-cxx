@@ -171,3 +171,9 @@ SDK / mesa tools). Override the binary with `SHADERTOY_GLSLANG` if needed.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+The vendored nlohmann/json and stb_image, and glslang and SPIRV-Tools when they
+are linked, are under their own licenses; their texts are in
+[licenses/](licenses).  An install puts `LICENSE` and the texts that apply to
+the build in `share/doc/shadertoy-cxx/`.  The bundled shaders are credited in
+[shaders/CREDITS.md](shaders/CREDITS.md).

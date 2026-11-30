@@ -286,6 +286,22 @@ install(FILES
     shaders/CREDITS.md
     DESTINATION ${CMAKE_INSTALL_DATADIR}/shadertoy-cxx/shaders)
 
+# License texts. MIT needs its notice to travel with the binary, and so do the
+# licenses of what is compiled into it: nlohmann/json always, stb_image with
+# either back-end, and glslang plus SPIRV-Tools when they are linked, which on
+# distributions that ship them only as static libraries means copied in.
+set(SHADERTOY_LICENSE_FILES licenses/nlohmann-json.txt)
+if(HAVE_GL OR HAVE_VULKAN)
+  list(APPEND SHADERTOY_LICENSE_FILES licenses/stb.txt)
+endif()
+if(HAVE_GLSLANG_LIB)
+  list(APPEND SHADERTOY_LICENSE_FILES licenses/glslang.txt licenses/SPIRV-Tools.txt)
+endif()
+install(FILES LICENSE
+    DESTINATION ${CMAKE_INSTALL_DOCDIR})
+install(FILES ${SHADERTOY_LICENSE_FILES}
+    DESTINATION ${CMAKE_INSTALL_DOCDIR}/third_party)
+
 # CMake package config.
 set(SHADERTOY_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR}/cmake/shadertoy-cxx)
 install(EXPORT shadertoy-cxx-targets
