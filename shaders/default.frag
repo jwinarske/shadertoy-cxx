@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Default shadertoy-cxx shader — animated kaleidoscopic fractal (iTime only).
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = (2.0 * fragCoord - iResolution.xy) / iResolution.y;
